@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Professional Resume</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h2>Resume<span>Pro</span></h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#builder">Create Resume</a>
+        <a href="#preview">Preview</a>
+    </nav>
+    <button onclick="downloadResume()">Download PDF</button>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tag">BUILD YOUR FUTURE</p>
+        <h1>Create Your <span>Professional Resume</span></h1>
+        <p>Design your career with an elegant and professional resume.
+           Add your details and create your resume instantly.</p>
+        <a href="#builder" class="hero-btn">Create My Resume</a>
+    </div>
+    <div class="hero-design">
+        <div class="circle"></div>
+        <div class="floating-card">
+            <div class="fake-avatar"></div>
+            <div class="line"></div>
+            <div class="line small"></div>
+            <div class="fake-section"></div>
+            <div class="line"></div>
+        </div>
+    </div>
+</section>
+
+<main class="container" id="builder">
+
+    <div class="heading">
+        <p class="tag">RESUME BUILDER</p>
+        <h2>Enter Your Details</h2>
+        <p>Complete the form to generate your resume.</p>
+    </div>
+
+    <div class="layout">
+
+        <section class="form-box">
+
+            <form id="resumeForm">
+
+                <h3>01. Personal Details</h3>
+
+                <div class="photo-upload">
+                    <img src="https://placehold.co/120x120/eaf0f8/102747?text=PHOTO"
+                         id="profilePreview" alt="Profile">
+                    <div>
+                        <label for="photo" class="upload-btn">Upload Photo</label>
+                        <input type="file" id="photo" accept="image/*" hidden>
+                        <p>Upload JPG or PNG image</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Full Name *</label>
+                        <input type="text" id="name" placeholder="Your Name" required>
+                    </div>
+
+                    <div>
+                        <label>Professional Title *</label>
+                        <input type="text" id="title" placeholder="Web Developer" required>
+                    </div>
+
+                    <div>
+                        <label>Email *</label>
+                        <input type="email" id="email" placeholder="your@email.com" required>
+                    </div>
+
+                    <div>
+                        <label>Phone *</label>
+                        <input type="tel" id="phone" placeholder="+91 9876543210" required>
+                    </div>
+
+                    <div class="full">
+                        <label>Address</label>
+                        <input type="text" id="address" placeholder="City, State, Country">
+                    </div>
+
+                    <div class="full">
+                        <label>LinkedIn / Portfolio URL</label>
+                        <input type="url" id="linkedin" placeholder="https://example.com">
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <h3>02. Career Objective</h3>
+                <textarea id="objective" placeholder="Write your career objective..." required></textarea>
+
+                <hr>
+
+                <h3>03. Education</h3>
+                <textarea id="education" placeholder="Degree, College Name, Year, CGPA..."></textarea>
+
+                <hr>
+
+                <h3>04. Experience</h3>
+                <textarea id="experience" placeholder="Company, Job Title, Duration, Responsibilities..."></textarea>
+
+                <hr>
+
+                <h3>05. Skills</h3>
+                <input type="text" id="skills" placeholder="HTML, CSS, JavaScript, Python">
+
+                <hr>
+
+                <h3>06. Projects</h3>
+                <textarea id="projects" placeholder="Project name and description..."></textarea>
+
+                <hr>
+
+                <h3>07. Certifications & Achievements</h3>
+                <textarea id="certificates" placeholder="Enter your certifications and achievements..."></textarea>
+
+                <button type="submit" class="submit-btn">
+                    Generate Resume →
+                </button>
+
+                <button type="reset" class="reset-btn">
+                    Reset Form
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- RESUME PREVIEW -->
+
+        <section class="preview-box" id="preview">
+
+            <div class="preview-title">
+                <h2>Resume Preview</h2>
+                <button onclick="downloadResume()">Print / PDF</button>
+            </div>
+
+            <div class="resume" id="resume">
+
+                <div class="resume-header">
+
+                    <img id="resumePhoto"
+                         src="https://placehold.co/120x120/eaf0f8/102747?text=PHOTO"
+                         alt="Profile">
+
+                    <div>
+                        <h1 id="outName">Your Name</h1>
+                        <h3 id="outTitle">Professional Title</h3>
+                        <p id="outContact">Email | Phone | Address</p>
+                        <p id="outLink"></p>
+                    </div>
+
+                </div>
+
+                <div class="resume-body">
+
+                    <section>
+                        <h3>CAREER OBJECTIVE</h3>
+                        <p id="outObjective">Your career objective appears here.</p>
+                    </section>
+
+                    <section>
+                        <h3>EDUCATION</h3>
+                        <p id="outEducation">Your education details appear here.</p>
+                    </section>
+
+                    <section>
+                        <h3>EXPERIENCE</h3>
+                        <p id="outExperience">Your experience appears here.</p>
+                    </section>
+
+                    <section>
+                        <h3>TECHNICAL SKILLS</h3>
+                        <div id="outSkills" class="skills-list">
+                            <span>Your skills</span>
+                        </div>
+                    </section>
+
+                    <section>
+                        <h3>PROJECTS</h3>
+                        <p id="outProjects">Your projects appear here.</p>
+                    </section>
+
+                    <section>
+                        <h3>CERTIFICATIONS & ACHIEVEMENTS</h3>
+                        <p id="outCertificates">Your achievements appear here.</p>
+                    </section>
+
+                </div>
+
+                <footer class="resume-footer">
+                    PROFESSIONAL RESUME
+                </footer>
+
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<footer class="site-footer">
+    <h2>Resume<span>Pro</span></h2>
+    <p>Build your career. Create your future.</p>
+    <p>© 2026 ResumePro. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
